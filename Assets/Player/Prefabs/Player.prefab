@@ -222,10 +222,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3283241424152896836}
   - component: {fileID: 6166453773364686866}
-  - component: {fileID: 3688215060169715242}
   - component: {fileID: 3195924451399341474}
   m_Layer: 6
-  m_Name: Main Camera
+  m_Name: PlayerCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -297,14 +296,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &3688215060169715242
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5377916086989134073}
-  m_Enabled: 1
 --- !u!114 &3195924451399341474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -511,6 +502,7 @@ MonoBehaviour:
   airDrag: 10
   slideDrag: 5
   movingTreshold: 0.01
+  maxSpeedBonus: 10
   gravity: 20
   jumpSpeed: 0.7
   inAirAcceleration: 15
@@ -528,6 +520,7 @@ MonoBehaviour:
   upJumpForce: 0.3
   wallStartBoost: 4
   maxWallRunSpeed: 9
+  wallDrag: 1
   lookSenseH: 0.1
   lookSenseV: 0.1
   lookLimitV: 89
@@ -536,7 +529,6 @@ MonoBehaviour:
   crouchSpeed: 0.8
   crouchingHeight: 0.5
   maxSlideSpeed: 12
-  canJump: 0
 --- !u!114 &9218551938654307651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -603,6 +595,9 @@ MonoBehaviour:
   weaponData: {fileID: 11400000, guid: 707470b9aa0ba584a9e9013238b5d677, type: 2}
   playerCamera: {fileID: 6166453773364686866}
   attackPoint: {fileID: 5965920805618002469}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &1692057558105486227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -621,6 +616,8 @@ MonoBehaviour:
   deathDelay: 1
   healthText: {fileID: 0}
   isPlayer: 1
+  anim: {fileID: 0}
+  scoreAmount: 0
   tookDamage: 0
 --- !u!114 &5464391772220309583
 MonoBehaviour:
@@ -648,15 +645,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   playerCam: {fileID: 6166453773364686866}
   playerState: {fileID: 8627961262705353922}
-  playerControler: {fileID: 7919962399380564176}
+  playerMovement: {fileID: 0}
   camTransform: {fileID: 3283241424152896836}
   baseFOV: 60
   dashFOVBonus: 5
+  maxFOVBonus: 20
   FOVChangeSpeed: 30
   rotationAmount: 7
   rotationSpeed: 10
   speedLines: {fileID: 0}
   speedForLines: 12
+  speedForMax: 15
   minTimeForLines: 2
 --- !u!114 &5246056573898773160
 MonoBehaviour:
@@ -689,7 +688,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RailMovement
   speed: 13
-  heightOffset: {x: 0, y: 0.4, z: 0}
   endLaunchForce: 1
   jumpLaunchForce: 1.5
 --- !u!1 &9177894532774348872

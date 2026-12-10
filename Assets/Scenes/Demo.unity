@@ -8709,11 +8709,35 @@ PrefabInstance:
       propertyPath: currentCheckpoint
       value: 
       objectReference: {fileID: 1921615536}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3963473997139165927, guid: d4d41c170497589478eaf98a3005627a, type: 3}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5659908348062708788, guid: d4d41c170497589478eaf98a3005627a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 883475879}
   m_SourcePrefab: {fileID: 100100000, guid: d4d41c170497589478eaf98a3005627a, type: 3}
+--- !u!1 &883475878 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5659908348062708788, guid: d4d41c170497589478eaf98a3005627a, type: 3}
+  m_PrefabInstance: {fileID: 883475877}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &883475879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883475878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!114 &891287324 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3586965370965412172, guid: 42e1f636fe4eec74b90964fa12c107d5, type: 3}
